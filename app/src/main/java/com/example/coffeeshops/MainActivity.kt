@@ -19,15 +19,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.rememberNavController
-import com.example.coffeeshops.ui.theme.CoffeeShopsTheme
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.coffeeshops.ui.theme.CoffeeShopsTheme
 
 
 class MainActivity : ComponentActivity() {
@@ -41,36 +39,39 @@ class MainActivity : ComponentActivity() {
                 val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
 
                 Scaffold(modifier = Modifier.fillMaxSize(),
-                    topBar = { CenterAlignedTopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            titleContentColor = MaterialTheme.colorScheme.primary,
-                        ),
-                        title = {
-                            Text(
-                                "CoffeeShops",
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        navigationIcon = {
-                            IconButton(onClick = { /* hacer algo */ }) {
-                                Icon(
-                                    imageVector = Icons.Filled.Menu,
-                                    contentDescription = "Icono izquierda"
+                    topBar = {
+                        TopAppBar(
+                            colors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            ),
+                            title = {
+                                Text(
+                                    "CoffeeShops",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier
+                                        .padding(start = 15.dp)
                                 )
-                            }
-                        },
-                        actions = {
-                            IconButton(onClick = { /* hacer algo */ }) {
-                                Icon(
-                                    imageVector = Icons.Filled.MoreVert,
-                                    contentDescription = "Icono derecha"
-                                )
-                            }
-                        },
-                        scrollBehavior = scrollBehavior,
-                    )
+                            },
+                            navigationIcon = {
+                                IconButton(onClick = { /* hacer algo */ }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Menu,
+                                        contentDescription = "Icono izquierda",
+                                    )
+                                }
+                            },
+                            actions = {
+                                IconButton(onClick = { /* hacer algo */ }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.MoreVert,
+                                        contentDescription = "Icono derecha"
+                                    )
+                                }
+                            },
+                            scrollBehavior = scrollBehavior,
+                        )
             },
                 ) { innerPadding ->
                     val navController = rememberNavController()
