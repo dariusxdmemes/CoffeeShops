@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -22,9 +21,11 @@ import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.coffeeshops.ui.theme.CoffeeShopsTheme
 
 
@@ -87,6 +88,19 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier
                                     .fillMaxSize(),
                                 navController = navController
+                            )
+                        }
+                        composable("PantallaComentarios/{nombreCoffee}",
+                            listOf(navArgument("nombreCoffee") {
+                                type = NavType.StringType
+                            })) {
+                            backStackEntry ->
+                            val nombreCoffee = backStackEntry.arguments?.getString("nombreCoffee")
+                            PantallaComentarios(
+                                modifier = Modifier
+                                    .fillMaxSize(),
+                                navController = navController,
+                                nombreCoffee
                             )
                         }
                     }

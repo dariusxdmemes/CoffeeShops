@@ -1,6 +1,5 @@
 package com.example.coffeeshops.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -19,10 +18,10 @@ private val DarkColorScheme = darkColorScheme(
 
 private val LightColorScheme = lightColorScheme(
     primary = LightPinkPrimary,
-    secondary = LightPinkSecondary,
-    tertiary = LightPinkTertiary,
-    onPrimaryContainer = TextColor,
-    onPrimary = TextColor,
+    secondary = RosaCard,
+    tertiary = TextColorNegro,
+    onPrimaryContainer = TextColorBlanco,
+    onPrimary = TextColorBlanco,
 
 
     /* Other default colors to override
