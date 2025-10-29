@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.CardDefaults
@@ -208,7 +209,7 @@ fun RatingBarEstrellas (
             val icon = if (i <= rating) {
                 Icons.Filled.Star
             } else {
-                Icons.Filled.Star
+                Icons.Filled.Close
             }
             Icon(
                 imageVector = icon,
